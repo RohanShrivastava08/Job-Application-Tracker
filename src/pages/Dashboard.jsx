@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import {
   PieChart,
   Pie,
@@ -52,7 +52,7 @@ export default function Dashboard({ jobs }) {
     .filter((item) => item.value > 0);
 
   return (
-    <motion.section
+    <Motion.section
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       className="space-y-10 mb-16"
@@ -158,7 +158,7 @@ export default function Dashboard({ jobs }) {
           </>
         )}
       </div>
-    </motion.section>
+    </Motion.section>
   );
 }
 

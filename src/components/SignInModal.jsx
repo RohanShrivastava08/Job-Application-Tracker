@@ -1,11 +1,11 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { FaGoogle, FaGithub } from 'react-icons/fa';
 
 const SignInModal = ({ isOpen, onClose, onGoogleSignIn, onGithubSignIn }) => {
   if (!isOpen) return null;
 
   return (
-    <motion.div
+    <Motion.div
       className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -46,7 +46,7 @@ const SignInModal = ({ isOpen, onClose, onGoogleSignIn, onGithubSignIn }) => {
           </button>
         </div>
       </div>
-    </motion.div>
+    </Motion.div>
   );
 };
 

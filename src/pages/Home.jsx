@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion as Motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
 import {
   LayoutGrid,
@@ -29,20 +29,20 @@ export default function Home() {
   return (
     <div ref={containerRef} className="relative">
       {/* Scroll Progress */}
-      <motion.div
+      <Motion.div
         style={{ width: progressWidth }}
         className="fixed top-0 left-0 h-1 bg-primary z-50"
       />
 
       {/* ================= HERO ================= */}
       <section className="pt-36 pb-28 px-6 max-w-7xl mx-auto text-center">
-        <motion.h1
+        <Motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-4xl md:text-6xl font-extrabold tracking-tight"
         >
           JOB APPLICATION TRACKER
-        </motion.h1>
+        </Motion.h1>
 
         <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground">
           A focused tool to organize real job applications without spreadsheets,
