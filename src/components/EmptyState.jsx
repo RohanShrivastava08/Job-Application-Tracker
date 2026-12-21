@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 export default function EmptyState({ status }) {
   const messages = {
@@ -13,7 +13,7 @@ export default function EmptyState({ status }) {
     messages[status] || "Nothing here yet — start adding your job applications.";
 
   return (
-    <motion.div
+    <Motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       className="flex flex-col items-center justify-center p-8 text-center"
@@ -21,6 +21,6 @@ export default function EmptyState({ status }) {
       <p className="mt-4 text-lg text-foreground/60">
         {message}
       </p>
-    </motion.div>
+    </Motion.div>
   );
 }

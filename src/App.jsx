@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { Search, LayoutGrid, Clock, X } from 'lucide-react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useNavigate, Routes, Route } from 'react-router-dom';
@@ -255,7 +255,7 @@ function App() {
                 {/* CONTENT */}
                 <AnimatePresence mode="wait">
                   {view === 'kanban' ? (
-                    <motion.div className="flex gap-6 overflow-x-auto pb-4">
+                    <Motion.div className="flex gap-6 overflow-x-auto pb-4">
                       {JOB_STATUSES.map((status) => {
                         const list = filteredJobs.filter(
                           (job) => job.status === status
@@ -286,7 +286,7 @@ function App() {
                           </div>
                         );
                       })}
-                    </motion.div>
+                    </Motion.div>
                   ) : (
                     <TimelineView
                       jobs={filteredJobs}

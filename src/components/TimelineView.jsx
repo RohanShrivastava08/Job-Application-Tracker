@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { format } from 'date-fns';
 import JobCard from './JobCard';
 
@@ -6,7 +6,7 @@ export default function TimelineView({ jobs, onStatusChange, onDelete }) {
   const sortedJobs = [...jobs].sort((a, b) => new Date(b.date) - new Date(a.date));
   
   return (
-    <motion.div
+    <Motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       className="max-w-3xl mx-auto space-y-6"
@@ -26,6 +26,6 @@ export default function TimelineView({ jobs, onStatusChange, onDelete }) {
           </div>
         </div>
       ))}
-    </motion.div>
+    </Motion.div>
   );
 }

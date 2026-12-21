@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { format } from 'date-fns';
 import {
   MapPin,
@@ -33,7 +33,7 @@ export default function JobCard({ job, onStatusChange, onDelete, onEdit }) {
   return (
     <>
       {/* ================= CARD ================= */}
-      <motion.div
+      <Motion.div
         layout
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -148,7 +148,7 @@ export default function JobCard({ job, onStatusChange, onDelete, onEdit }) {
             </DropdownMenu.Content>
           </DropdownMenu.Root>
         </div>
-      </motion.div>
+      </Motion.div>
 
       {/* ================= DETAILS MODAL ================= */}
       <Dialog.Root open={open} onOpenChange={setOpen}>
