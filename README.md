@@ -1,257 +1,118 @@
+<h1 align="center">Job Application Tracker</h1>
 
+<p align="center">A focused dashboard for organizing applications and tracking every stage of your job search.</p>
 
-# 📋 Job Application Tracker
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-147E9B?style=flat-square&amp;logo=react&amp;logoColor=white" />
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&amp;logo=vite&amp;logoColor=white" />
+  <img alt="Firebase" src="https://img.shields.io/badge/Firebase-A65B00?style=flat-square&amp;logo=firebase&amp;logoColor=white" />
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-087E8B?style=flat-square&amp;logo=tailwindcss&amp;logoColor=white" />
+</p>
 
-- A polished, interactive, and intuitive job application tracking tool built using React, Vite + TypeScript, Tailwind CSS, and Framer Motion.
+<p align="center">
+  <a href="#getting-started">Getting started</a> · <a href="https://github.com/RohanShrivastava08/Job-Application-Tracker/issues">Report an issue</a>
+</p>
 
-- This project demonstrates a beautiful, real-world utility interface with delightful animations and smooth drag-and-drop interactions to manage your job hunt like a pro.
+![Job Application Tracker application preview](public/screenshots/kanban-preview.png)
 
+## Overview
 
-## 📋 Table of Contents
+A React application that brings job applications, progress tracking and analytics into a single responsive workspace. Firebase Authentication and Cloud Firestore support account-based access and persistent application records.
 
-- Introduction
-- Features
-- Project Implementation Process
-- File Structure
-- Technology Stack
-- Installation
-- Usage
-- Screenshots
-- Contributing
-- License
-- Contact
+## Key features
 
+- Kanban board and chronological timeline views.
+- Create, view, edit and delete applications with company, role, location, dates, status and notes.
+- Move applications between stages using status controls.
+- Search by company, role or location; view application statistics.
+- Google and GitHub sign-in, theme switching and cloud-backed records.
 
-## 📘 Introduction
+## Technology stack
 
-- This project presents a sleek Job Application Tracker that allows users to organize and track job applications across different stages such as Wishlist, Applied, Interview, and Offer.
+| Layer | Technologies |
+| --- | --- |
+| Application | React 18 · React Router · Vite 6 · JavaScript |
+| UI | Tailwind CSS · Framer Motion · Radix UI |
+| Data & authentication | Firebase Auth · Cloud Firestore |
+| Analytics | Recharts |
 
-- It features a drag-and-drop interface, beautiful animations, and responsive design — all aimed at making the job search process less overwhelming and more empowering.
+## Architecture
 
-- Ideal for job seekers who want to stay on top of their progress with a modern and engaging dashboard.
-
-
-
-## ✨ Features
-
-### Core Tracking
-- **Kanban Board** — Visual columns for Wishlist, Applied, Interview, Offer, and Rejected
-- **Timeline View** — Chronological view of all applications sorted by date
-- **Dashboard Analytics** — Pie chart + stat cards showing application distribution via Recharts
-- **Quick Status Change** — Inline dropdown to move jobs between stages instantly
-
-### Authentication & Storage
-- **Google & GitHub Sign-In** — Secure OAuth authentication via Firebase Auth
-- **Cloud Firestore** — All job data stored per-user in Firestore with persistent cloud storage
-- **Private Routes** — Protected dashboard accessible only to authenticated users
-
-### Search & Filtering
-- **Company / Role Search** — Filter applications by company name or job title
-- **Location Search** — Filter applications by location
-- **Clear Filters** — One-click reset to show all applications
-
-### Job Management
-- **Add Jobs** — Form modal with company, role, location, date, status, and notes
-- **Edit Jobs** — Update any job application details
-- **Delete Jobs** — Remove applications with a single click
-- **Job Detail Modal** — Click any card to view full details in a Radix UI dialog
-- **Notes Support** — Attach notes to any application with preview on cards
-
-### UI & Experience
-- **Dark / Light Mode** — System-aware theme toggle with smooth transitions
-- **Framer Motion Animations** — Smooth entry, exit, and layout animations throughout
-- **Toast Notifications** — Instant feedback on sign-in, sign-out, and actions
-- **PDF Export** — Generate application reports using html2pdf.js
-- **Fully Responsive** — Optimized for desktop, tablet, and mobile
-- **Glassmorphism Header** — Frosted-glass fixed navbar with backdrop blur
-
----
-
-
-## 🛠 Tech Stack
-
-| Category | Technologies |
-|---|---|
-| **Framework** | React 18, React Router DOM |
-| **Build Tool** | Vite |
-| **Styling** | Tailwind CSS, CSS Variables (HSL theming) |
-| **Animations** | Framer Motion, React Spring |
-| **Backend** | Firebase Auth, Cloud Firestore |
-| **UI Components** | Radix UI (Dialog, Dropdown, Tabs, Tooltip), Headless UI |
-| **Charts** | Recharts (PieChart) |
-| **Icons** | Lucide React, React Icons |
-| **Utilities** | date-fns, clsx, html2pdf.js, react-hot-toast |
-| **Deployment** | Vercel |
-
----
-
-
-## 📁 Project Structure
-
-```
-src/
-├── components/
-│   ├── EmptyState.jsx        # Placeholder UI for empty Kanban columns
-│   ├── Footer.jsx            # Site footer with social links
-│   ├── Header.jsx            # Fixed navbar with auth & theme toggle
-│   ├── JobCard.jsx           # Individual job card with actions
-│   ├── JobModal.jsx          # Add/Edit job form dialog
-│   ├── PrivateRoute.jsx      # Auth-protected route wrapper
-│   ├── SignInModal.jsx       # Google/GitHub sign-in modal
-│   └── TimelineView.jsx      # Chronological job timeline
-├── constants/
-│   └── jobStatuses.js        # Status definitions & metadata
-├── firebase/
-│   └── firebase.js           # Firebase config, auth providers, Firestore
-├── lib/
-│   └── store.js              # Firestore CRUD operations for jobs
-├── pages/
-│   ├── Dashboard.jsx         # Analytics dashboard with charts
-│   └── Home.jsx              # Landing page with feature showcase
-├── App.jsx                   # Root component with routing & state
-├── App.css                   # Global styles
-├── index.css                 # Tailwind directives & CSS variables
-└── main.jsx                  # App entry point
+```text
+Sign in → protected dashboard → Firestore job collection → Kanban, timeline and analytics
 ```
 
----
+## Getting started
 
+### 1. Clone and install
 
-## ⚡ Getting Started
-
-### Prerequisites
-
-- **Node.js** 18+ and **npm** (or yarn/pnpm)
-- A **Firebase project** with Authentication and Firestore enabled
-
-### 1. Clone the Repository
+Use a compatible Node.js version (Node.js 22.12+ recommended) and npm. The repository includes a package lockfile.
 
 ```bash
 git clone https://github.com/RohanShrivastava08/Job-Application-Tracker.git
 cd Job-Application-Tracker
+npm ci
 ```
 
-### 2. Install Dependencies
+### 2. Configure the application
 
-```bash
-npm install
-```
+Create a `.env` file in the repository root with your Firebase web app configuration:
 
-### 3. Configure Environment Variables
-
-Create a `.env` file in the project root:
-
-```env
+```dotenv
 VITE_FIREBASE_API_KEY=your_api_key
 VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
 VITE_FIREBASE_PROJECT_ID=your_project_id
-VITE_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
 VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 VITE_FIREBASE_APP_ID=your_app_id
 VITE_FIREBASE_MEASUREMENT_ID=your_measurement_id
 ```
 
-### 4. Enable Firebase Services
+In your Firebase project, register a web app, enable Google and GitHub authentication providers (including the required GitHub OAuth app configuration), authorize your development/deployment domains, and create a Firestore database. Configure and test security rules so users can access only their own records at `users/{uid}/boards/{boardId}/jobs/{jobId}`. Firebase client configuration is public by design; never put service-account credentials or private OAuth secrets in Vite variables.
 
-1. Go to the [Firebase Console](https://console.firebase.google.com/)
-2. Enable **Authentication** → Sign-in providers: Google and GitHub
-3. Enable **Cloud Firestore** in production or test mode
-
-### 5. Run the Development Server
+### 3. Start the development server
 
 ```bash
 npm run dev
 ```
 
+Open `http://localhost:5173` (or the URL printed by the development server).
 
-## 🚀 Usage
-- Add new job applications under the Wishlist column
+## Usage
 
-- Move them across stages (Applied → Interview → Offer) using drag-and-drop
+1. Sign in with Google or GitHub.
+2. Add an application and update its status as you progress.
+3. Switch between Kanban and timeline views, filter records, and review the analytics dashboard.
 
-- Click job cards for details, and export timelines as PDFs
+## Project structure
 
-- Smooth animations and responsive layout enhance the experience
-
-
-
-## 📸 Screenshots
-
-
-
-## 🤝 Contributing
-We welcome community contributions! Follow the steps below to contribute:
-
-#### Fork the repository
-- Create a new branch:
-```bash
-npm run build
-npm run preview
+```text
+src/App.jsx                    # Routes, filters and application state
+src/components/                # Job cards, forms, timeline and sign-in
+src/constants/jobStatuses.js   # Application stages
+src/firebase/firebase.js       # Firebase client configuration
+src/lib/store.js               # Firestore job operations
+src/pages/                     # Home and analytics dashboard
+public/screenshots/            # Project screenshot
 ```
 
----
+## Available scripts
 
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | `vite` |
+| `npm run build` | `vite build` |
+| `npm run lint` | `eslint .` |
+| `npm run preview` | `vite preview` |
 
-## 🖥 Usage
+## Notes and limitations
 
-1. **Sign In** — Click "Get Started" and authenticate with Google or GitHub
-2. **Add Applications** — Click "Add Job" to log a new application with details
-3. **Track Progress** — Use the status dropdown on each card to move between stages
-4. **Switch Views** — Toggle between Kanban board and Timeline view
-5. **Search & Filter** — Search by company/role or location to find specific applications
-6. **View Analytics** — The Dashboard shows a pie chart and stat cards of your progress
-7. **Toggle Theme** — Switch between dark and light mode from the header
+Local setup requires a configured Firebase project. Client-side route protection is not a replacement for Firestore security rules. The repository does not include a Firestore rules file at the root; review rules before deploying.
 
----
+## Contributing
 
+Issues and pull requests with a clear description are welcome. For larger changes, please discuss the proposal first.
 
-## 🌐 Deployment
+## Author
 
-This project is configured for **Vercel** deployment:
-
-```bash
-# Install Vercel CLI (if needed)
-npm i -g vercel
-
-# Deploy
-vercel
-```
-
-Add your environment variables in the Vercel dashboard under **Settings → Environment Variables**.
-
----
-
-
-## 🤝 Contributing
-
-Contributions are welcome! Here's how to get started:
-
-1. **Fork** the repository
-2. **Create** a feature branch:
-   ```bash
-   git checkout -b feature/your-feature
-   ```
-3. **Commit** your changes:
-   ```bash
-   git commit -m "Add your feature"
-   ```
-4. **Push** to the branch:
-   ```bash
-   git push origin feature/your-feature
-   ```
-5. **Open** a Pull Request with a clear description
-
----
-
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-
-
-## 📞 Contact
-For any questions or suggestions, feel free to reach out:
-
-- Email: rohansh0808@gmail.com
-- GitHub: Rohansh0808
+**Rohan Shrivastava** · [GitHub](https://github.com/RohanShrivastava08) · [Portfolio](https://minimal-ai-portfolio.vercel.app/) · [Peerlist](https://peerlist.io/rohansh08)
